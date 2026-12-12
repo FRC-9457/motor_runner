@@ -28,6 +28,7 @@ public class RobotContainer {
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
+  
   }
 
   /**
@@ -39,10 +40,29 @@ public class RobotContainer {
    * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
    * joysticks}.
    */
-  private void configureBindings() {
-    m_driverController.a().onTrue(motorSubsystem.runMotor());
-  }
+  private void configureBindings() { //We made binding smol
+    m_driverController.a()
+        .onTrue(motorSubsystem.runMotor())
+        .onFalse(motorSubsystem.stopShooter()); 
 
+        m_driverController.b()
+        .onTrue(motorSubsystem.runIntake())
+        .onFalse(motorSubsystem.stopIntake());
+
+        m_driverController.x()
+      .onTrue(motorSubsystem.runAll())
+      .onFalse(motorSubsystem.stopAll());
+
+       m_driverController.y()
+      .onTrue(motorSubsystem.reverseIntake())
+      .onFalse(motorSubsystem.stopIntake());
+
+
+        // Add more commands to include 3 motors total into this one button 
+        //DEVIOUS DIXIEEEEE!!!!!! T-T
+  }   
+
+ 
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *

@@ -12,9 +12,16 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 
 public class MotorSubsystem extends SubsystemBase {
-  private final SparkMax motor1 = new SparkMax(OperatorConstants.kMotor1, MotorType.kBrushless);
+  private final SparkMax motorIntake = new SparkMax(OperatorConstants.kMotor1, MotorType.kBrushless);
+  private final SparkMax motorShooterInside = new SparkMax(OperatorConstants.kMotor2, MotorType.kBrushless);
+  private final SparkMax motorShooterOutside = new SparkMax(OperatorConstants.kMotor3, MotorType.kBrushless);
   /** Creates a new MotorSubsystem. */
   public MotorSubsystem() {}
+   double intakeSpeed = 0.6;
+
+    double shootInsideSpeed = 1;
+
+    double shootOutsideSpeed = -0.85;
 
   /**
    * Example command factory method.
@@ -22,22 +29,100 @@ public class MotorSubsystem extends SubsystemBase {
    * @return a command
    */
   public Command exampleMethodCommand() {
+    // double intakeSpeed = 0.6;
+
+    // double shootInsideSpeed = 1;
+
+    // double shootOutsideSpeed = -0.85;
     // Inline construction of command goes here.
     // Subsystem::RunOnce implicitly requires `this` subsystem.
     return runOnce(
         () -> {
           /* one-time action goes here */
         });
+        
   }
 
   public Command runMotor() {
+ 
     // Inline construction of command goes here.
     // Subsystem::RunOnce implicitly requires `this` subsystem.
     return runOnce(
         () -> {
-          motor1.set(1.0);
+          // motorIntake.set(1.0);
+          motorShooterInside.set(shootInsideSpeed); 
+          motorShooterOutside.set(shootOutsideSpeed);
+        });
+      }
+  
+
+   public Command runAll() {
+    // Inline construction of command goes here.
+    // Subsystem::RunOnce implicitly requires `this` subsystem.
+    return runOnce(
+        () -> {
+          motorIntake.set(intakeSpeed);//0.6
+          motorShooterInside.set(shootInsideSpeed);//1
+          motorShooterOutside.set(shootOutsideSpeed);//-0.85
         });
   }
+
+   public Command stopAll() {
+    // Inline construction of command goes here.
+    // Subsystem::RunOnce implicitly requires `this` subsystem.
+    return runOnce(
+        () -> {
+          motorIntake.set(0.0);
+          motorShooterInside.set(0.0);
+          motorShooterOutside.set(0.0);
+        });
+  }
+   public Command stopIntake() {
+    // Inline construction of command goes here.
+    // Subsystem::RunOnce implicitly requires `this` subsystem.
+    return runOnce(
+        () -> {
+          motorIntake.set(0.0);
+          // motorShooterInside.set(0.0);
+          // motorShooterOutside.set(0.0);
+        });
+  }
+
+  public Command runIntake() {
+    // Inline construction of command goes here.
+    // Subsystem::RunOnce implicitly requires `this` subsystem.
+    return runOnce(
+        () -> {
+          motorIntake.set(intakeSpeed);
+          // motorShooterInside.set(0.0);
+          // motorShooterOutside.set(0.0);
+        });
+  }
+
+
+  public Command reverseIntake() {
+    // Inline construction of command goes here.
+    // Subsystem::RunOnce implicitly requires `this` subsystem.
+    return runOnce(
+        () -> {
+          motorIntake.set((-1*intakeSpeed));
+          // Add a motor two command here
+
+        });
+  }
+
+   public Command stopShooter() {
+    // Inline construction of command goes here.
+    // Subsystem::RunOnce implicitly requires `this` subsystem.
+    return runOnce(
+        () -> {
+          // motorIntake.set(0.0);
+          // add a motor two command
+          motorShooterInside.set(0.0);
+          motorShooterOutside.set(0.0);
+       });
+  }
+  
 
   /**
    * An example method querying a boolean state of the subsystem (for example, a digital sensor).
@@ -59,3 +144,5 @@ public class MotorSubsystem extends SubsystemBase {
     // This method will be called once per scheduler run during simulation
   }
 }
+// DIIIIIIXXXXIIIIEEEEEE T-
+// Fist my Bump >:D
